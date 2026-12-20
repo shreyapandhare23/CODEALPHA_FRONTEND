@@ -1,0 +1,1326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Video Walkthrough — Maharashtra Darshan Gallery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Yatra+One&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #07090e;
+      --bg-card: #111420;
+      --saffron: #ea580c;
+      --saffron-bright: #f97316;
+      --gold: #f59e0b;
+      --amber: #fbbf24;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: rgba(245, 158, 11, 0.2);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      background-image: 
+        radial-gradient(ellipse 70% 45% at 50% 0%, rgba(234, 88, 12, 0.2), transparent),
+        radial-gradient(circle at 80% 80%, rgba(245, 158, 11, 0.08), transparent);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1100px;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    /* Top Navigation */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .brand h1 {
+      font-family: 'Yatra One', cursive, sans-serif;
+      font-size: 1.6rem;
+      background: linear-gradient(180deg, #fff 20%, #fed7aa 60%, #f59e0b 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .badge {
+      font-size: 0.72rem;
+      background: rgba(234, 88, 12, 0.15);
+      border: 1px solid var(--border);
+      color: var(--amber);
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .nav-actions {
+      display: flex;
+      gap: 0.75rem;
+      align-items: center;
+    }
+
+    .action-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.55rem 1.1rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .action-btn:hover {
+      background: rgba(245, 158, 11, 0.15);
+      border-color: var(--gold);
+      color: var(--amber);
+      transform: translateY(-2px);
+    }
+
+    .action-btn.primary {
+      background: linear-gradient(135deg, #ea580c 0%, #f59e0b 100%);
+      border: none;
+      color: #fff;
+      box-shadow: 0 4px 15px rgba(234, 88, 12, 0.35);
+    }
+
+    .action-btn.primary:hover {
+      box-shadow: 0 6px 22px rgba(234, 88, 12, 0.5);
+    }
+
+    /* Video Player Frame */
+    .player-wrapper {
+      position: relative;
+      background: #000;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8), 0 0 40px rgba(234, 88, 12, 0.15);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .canvas-container {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #0a0b10;
+      overflow: hidden;
+    }
+
+    canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Video Controls */
+    .controls-bar {
+      display: flex;
+      flex-direction: column;
+      background: rgba(10, 12, 18, 0.95);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 0.75rem 1.25rem;
+      gap: 0.6rem;
+    }
+
+    /* Progress Bar */
+    .timeline-container {
+      position: relative;
+      width: 100%;
+      height: 6px;
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 999px;
+      cursor: pointer;
+      transition: height 0.15s ease;
+    }
+
+    .timeline-container:hover {
+      height: 9px;
+    }
+
+    .timeline-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #ea580c, #f59e0b);
+      border-radius: 999px;
+      position: relative;
+    }
+
+    .timeline-handle {
+      position: absolute;
+      right: -6px;
+      top: 50%;
+      transform: translateY(-50%) scale(0);
+      width: 13px;
+      height: 13px;
+      background: #fff;
+      border-radius: 50%;
+      box-shadow: 0 0 8px rgba(0, 0, 0, 0.5);
+      transition: transform 0.15s ease;
+    }
+
+    .timeline-container:hover .timeline-handle {
+      transform: translateY(-50%) scale(1);
+    }
+
+    .controls-main {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .controls-left, .controls-right {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .ctrl-btn {
+      background: transparent;
+      border: none;
+      color: var(--text);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      transition: all 0.2s ease;
+    }
+
+    .ctrl-btn:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--amber);
+      transform: scale(1.08);
+    }
+
+    .ctrl-btn svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .time-display {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .chapter-tag {
+      font-size: 0.82rem;
+      color: var(--amber);
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid var(--border);
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .speed-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: var(--text);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.25rem 0.6rem;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .speed-btn:hover {
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    /* Chapter Quick Jump */
+    .chapters-list {
+      display: flex;
+      gap: 0.5rem;
+      overflow-x: auto;
+      padding: 0.5rem 0;
+      scrollbar-width: thin;
+    }
+
+    .chapter-chip {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      padding: 0.4rem 0.85rem;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+
+    .chapter-chip:hover {
+      color: var(--text);
+      border-color: var(--gold);
+    }
+
+    .chapter-chip.active {
+      background: rgba(234, 88, 12, 0.2);
+      color: var(--amber);
+      border-color: var(--saffron);
+      font-weight: 600;
+    }
+
+    /* Walkthrough Feature Highlights */
+    .features-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem 1.5rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .feature-item h3 {
+      font-size: 0.95rem;
+      color: var(--amber);
+      margin-bottom: 0.35rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .feature-item p {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    @media (max-width: 768px) {
+      .top-bar {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .chapter-tag {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- Header -->
+    <header class="top-bar">
+      <div class="brand">
+        <span class="badge">Walkthrough Video</span>
+        <h1>महाराष्ट्र दर्शन Video Demo</h1>
+      </div>
+      <div class="nav-actions">
+        <button class="action-btn" id="exportVideoBtn" title="Record and download this walkthrough as a .webm video file">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span id="exportBtnText">Export Video (.webm)</span>
+        </button>
+        <a href="index.html" class="action-btn primary">
+          <span>Open Live Gallery</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M5 12h14m-7-7 7 7-7 7"/>
+          </svg>
+        </a>
+      </div>
+    </header>
+
+    <!-- Video Player -->
+    <div class="player-wrapper">
+      <div class="canvas-container" id="playerContainer">
+        <canvas id="videoCanvas" width="1280" height="720"></canvas>
+      </div>
+
+      <!-- Controls -->
+      <div class="controls-bar">
+        <div class="timeline-container" id="timelineBar">
+          <div class="timeline-fill" id="timelineFill">
+            <div class="timeline-handle"></div>
+          </div>
+        </div>
+
+        <div class="controls-main">
+          <div class="controls-left">
+            <button class="ctrl-btn" id="playPauseBtn" title="Play / Pause (Space)">
+              <svg id="playIcon" viewBox="0 0 24 24" fill="currentColor">
+                <polygon points="5 3 19 12 5 21 5 3"></polygon>
+              </svg>
+              <svg id="pauseIcon" viewBox="0 0 24 24" fill="currentColor" style="display:none;">
+                <rect x="6" y="4" width="4" height="16"></rect>
+                <rect x="14" y="4" width="4" height="16"></rect>
+              </svg>
+            </button>
+            <button class="ctrl-btn" id="replayBtn" title="Restart Video">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M1 4v6h6"></path>
+                <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+              </svg>
+            </button>
+            <span class="time-display" id="timeDisplay">00:00 / 00:45</span>
+            <span class="chapter-tag" id="chapterTag">Intro</span>
+          </div>
+
+          <div class="controls-right">
+            <button class="speed-btn" id="speedBtn" title="Toggle Speed">1.0x</button>
+            <button class="ctrl-btn" id="fullscreenBtn" title="Toggle Fullscreen">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Chapter Selector Chips -->
+    <div class="chapters-list" id="chaptersList">
+      <button class="chapter-chip active" data-time="0">1. Intro</button>
+      <button class="chapter-chip" data-time="5">2. Gallery & Hover</button>
+      <button class="chapter-chip" data-time="12">3. Category Filters</button>
+      <button class="chapter-chip" data-time="20">4. Lightbox Modal</button>
+      <button class="chapter-chip" data-time="28">5. Next/Prev Navigation</button>
+      <button class="chapter-chip" data-time="35">6. Tone Filters</button>
+      <button class="chapter-chip" data-time="40">7. Live Search</button>
+    </div>
+
+    <!-- Feature Highlights -->
+    <section class="features-card">
+      <div class="feature-item">
+        <h3>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+          </svg>
+          Regal Maharashtra Theme
+        </h3>
+        <p>Built with royal Bhagwa saffron & gold color palettes, Devanagari typography, and location badges for 18 iconic destinations.</p>
+      </div>
+
+      <div class="feature-item">
+        <h3>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+            <line x1="9" y1="3" x2="9" y2="21"></line>
+          </svg>
+          Interactive Lightbox
+        </h3>
+        <p>Fullscreen backdrop blur, Next/Prev buttons, touch swipe gestures, keyboard arrows (<kbd>&larr;</kbd> <kbd>&rarr;</kbd>), and clickable thumbnail strip.</p>
+      </div>
+
+      <div class="feature-item">
+        <h3>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          Filters & Search
+        </h3>
+        <p>Dynamic category pills (Forts, Caves, Sahyadri, Culture, Konkan), real-time search, and instant CSS color tone presets.</p>
+      </div>
+    </section>
+  </div>
+
+  <!-- Video Engine Script -->
+  <script>
+    const canvas = document.getElementById('videoCanvas');
+    const ctx = canvas.getContext('2d');
+    const W = 1280;
+    const H = 720;
+
+    const DURATION = 45; // seconds
+    let currentTime = 0;
+    let isPlaying = true;
+    let playbackRate = 1.0;
+    let lastTimestamp = performance.now();
+
+    // UI elements
+    const playPauseBtn = document.getElementById('playPauseBtn');
+    const playIcon = document.getElementById('playIcon');
+    const pauseIcon = document.getElementById('pauseIcon');
+    const replayBtn = document.getElementById('replayBtn');
+    const timeDisplay = document.getElementById('timeDisplay');
+    const chapterTag = document.getElementById('chapterTag');
+    const timelineBar = document.getElementById('timelineBar');
+    const timelineFill = document.getElementById('timelineFill');
+    const speedBtn = document.getElementById('speedBtn');
+    const fullscreenBtn = document.getElementById('fullscreenBtn');
+    const exportVideoBtn = document.getElementById('exportVideoBtn');
+    const exportBtnText = document.getElementById('exportBtnText');
+    const chapterChips = document.querySelectorAll('.chapter-chip');
+
+    // Chapters definition
+    const chapters = [
+      { start: 0, title: 'Intro: Maharashtra Darshan' },
+      { start: 5, title: 'Responsive Grid & Card Hover' },
+      { start: 12, title: 'Category Filtering (Forts, Heritage)' },
+      { start: 20, title: 'Fullscreen Lightbox View' },
+      { start: 28, title: 'Next/Prev & Thumbnail Scrubbing' },
+      { start: 35, title: 'CSS Tone Filter Presets' },
+      { start: 40, title: 'Real-Time Search & Overview' }
+    ];
+
+    // Helper utilities
+    function formatTime(s) {
+      const mins = Math.floor(s / 60);
+      const secs = Math.floor(s % 60);
+      return `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+    }
+
+    function easeInOutQuad(t) {
+      return t < 0.5 ? 2 * t * t : -1 + (4 - 2 * t) * t;
+    }
+
+    function lerp(a, b, t) {
+      return a + (b - a) * t;
+    }
+
+    // ------------------------------------------------------------------------
+    // Drawing Engine (Vector Sharp 1280x720)
+    // ------------------------------------------------------------------------
+    function drawBackground() {
+      // Dark gradient background
+      const grad = ctx.createRadialGradient(W / 2, -100, 50, W / 2, H / 2, 850);
+      grad.addColorStop(0, '#271206');
+      grad.addColorStop(0.5, '#0e1017');
+      grad.addColorStop(1, '#07090e');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, W, H);
+
+      // Subtle ambient stars / glowing particles
+      ctx.fillStyle = 'rgba(245, 158, 11, 0.08)';
+      ctx.beginPath();
+      ctx.arc(1050, 140, 180, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(180, 520, 140, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    function drawCursor(x, y, isClicking = false) {
+      ctx.save();
+      ctx.translate(x, y);
+
+      // Click ripple effect
+      if (isClicking) {
+        ctx.strokeStyle = 'rgba(245, 158, 11, 0.8)';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.arc(0, 0, 18, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+
+      // Cursor arrow
+      ctx.fillStyle = '#ffffff';
+      ctx.strokeStyle = '#0a0b10';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.lineTo(0, 19);
+      ctx.lineTo(5, 14);
+      ctx.lineTo(10, 22);
+      ctx.lineTo(13, 20);
+      ctx.lineTo(8, 13);
+      ctx.lineTo(15, 13);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.restore();
+    }
+
+    function drawCallout(x, y, title, subtitle, align = 'right') {
+      ctx.save();
+      ctx.font = 'bold 15px Plus Jakarta Sans, sans-serif';
+      const titleW = ctx.measureText(title).width;
+      ctx.font = '13px Plus Jakarta Sans, sans-serif';
+      const subW = ctx.measureText(subtitle).width;
+      const boxW = Math.max(titleW, subW) + 32;
+      const boxH = 54;
+
+      const posX = align === 'right' ? x + 20 : x - boxW - 20;
+      const posY = y - 26;
+
+      // Glow box
+      ctx.fillStyle = 'rgba(17, 20, 32, 0.95)';
+      ctx.strokeStyle = '#ea580c';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.roundRect(posX, posY, boxW, boxH, 10);
+      ctx.fill();
+      ctx.stroke();
+
+      // Connector line
+      ctx.strokeStyle = '#f59e0b';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(align === 'right' ? posX : posX + boxW, posY + boxH / 2);
+      ctx.lineTo(x, y);
+      ctx.stroke();
+
+      // Text
+      ctx.fillStyle = '#fbbf24';
+      ctx.font = 'bold 14px Plus Jakarta Sans, sans-serif';
+      ctx.fillText(title, posX + 16, posY + 22);
+
+      ctx.fillStyle = '#cbd5e1';
+      ctx.font = '12px Plus Jakarta Sans, sans-serif';
+      ctx.fillText(subtitle, posX + 16, posY + 42);
+
+      ctx.restore();
+    }
+
+    function drawSubtitles(text, tag = 'FEATURE') {
+      ctx.save();
+      const padY = H - 65;
+      ctx.font = 'bold 12px Plus Jakarta Sans, sans-serif';
+      const tagW = ctx.measureText(tag).width + 16;
+
+      ctx.font = '15px Plus Jakarta Sans, sans-serif';
+      const textW = ctx.measureText(text).width;
+      const totalW = textW + tagW + 40;
+
+      const startX = (W - totalW) / 2;
+
+      // Banner background
+      ctx.fillStyle = 'rgba(10, 12, 18, 0.92)';
+      ctx.strokeStyle = 'rgba(245, 158, 11, 0.35)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.roundRect(startX, padY - 14, totalW, 42, 21);
+      ctx.fill();
+      ctx.stroke();
+
+      // Tag pill
+      ctx.fillStyle = 'linear-gradient(135deg, #ea580c, #f59e0b)';
+      ctx.fillStyle = '#ea580c';
+      ctx.beginPath();
+      ctx.roundRect(startX + 10, padY - 4, tagW, 22, 11);
+      ctx.fill();
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 10px Plus Jakarta Sans, sans-serif';
+      ctx.fillText(tag, startX + 18, padY + 11);
+
+      // Text
+      ctx.fillStyle = '#f8fafc';
+      ctx.font = '500 14px Plus Jakarta Sans, sans-serif';
+      ctx.fillText(text, startX + tagW + 24, padY + 12);
+
+      ctx.restore();
+    }
+
+    // ------------------------------------------------------------------------
+    // Scene Renderers
+    // ------------------------------------------------------------------------
+
+    // SCENE 0: Intro Card (0 - 5s)
+    function renderIntro(t) {
+      drawBackground();
+      const progress = Math.min(t / 4.5, 1);
+      const alpha = progress < 0.2 ? progress / 0.2 : 1;
+
+      ctx.save();
+      ctx.globalAlpha = alpha;
+
+      // Badge
+      ctx.fillStyle = 'rgba(234, 88, 12, 0.18)';
+      ctx.strokeStyle = '#f59e0b';
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.roundRect(W / 2 - 170, 160, 340, 36, 18);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = '#fbbf24';
+      ctx.font = '600 13px Plus Jakarta Sans, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('अतुल्य महाराष्ट्र • INCREDIBLE MAHARASHTRA', W / 2, 183);
+
+      // Big Title
+      ctx.font = 'bold 64px Yatra One, Plus Jakarta Sans, sans-serif';
+      const titleGrad = ctx.createLinearGradient(0, 220, 0, 300);
+      titleGrad.addColorStop(0, '#ffffff');
+      titleGrad.addColorStop(0.6, '#fed7aa');
+      titleGrad.addColorStop(1, '#f59e0b');
+      ctx.fillStyle = titleGrad;
+      ctx.fillText('महाराष्ट्र दर्शन Gallery', W / 2, 280);
+
+      // Subtitle
+      ctx.fillStyle = '#cbd5e1';
+      ctx.font = '18px Plus Jakarta Sans, sans-serif';
+      ctx.fillText('Interactive Heritage, Forts, Sahyadri & Konkan Portfolio Walkthrough', W / 2, 335);
+
+      // Tech Stack Highlights
+      const pills = ['Semantic HTML5', 'Responsive CSS Grid', 'Vanilla JavaScript', 'Fullscreen Lightbox', 'Real-time Filters'];
+      let pillX = W / 2 - 380;
+      pills.forEach((p, idx) => {
+        ctx.fillStyle = 'rgba(23, 27, 40, 0.85)';
+        ctx.strokeStyle = 'rgba(245, 158, 11, 0.25)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.roundRect(pillX, 420, 140, 42, 21);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = '#e2e8f0';
+        ctx.font = '600 12px Plus Jakarta Sans, sans-serif';
+        ctx.fillText(p, pillX + 70, 446);
+        pillX += 155;
+      });
+
+      drawSubtitles('Welcome to Maharashtra Darshan: Exploring the interactive architecture and features.', 'OVERVIEW');
+      ctx.restore();
+    }
+
+    // Mock Card Grid Data
+    const mockCards = [
+      { title: 'रायगड किल्ला (Raigad Fort)', loc: 'Raigad', cat: 'किल्ले', color: '#854d0e', active: true },
+      { title: 'सिंहगड किल्ला (Sinhagad)', loc: 'Pune', cat: 'किल्ले', color: '#78350f', active: true },
+      { title: 'मुरुड जंजिरा (Murud-Janjira)', loc: 'Konkan', cat: 'किल्ले', color: '#1e3a8a', active: true },
+      { title: 'कैलास मंदिर, वेरुळ (Kailasa)', loc: 'Sambhajinagar', cat: 'वारसा', color: '#7c2d12', active: true },
+      { title: 'अजिंठा लेणी (Ajanta Caves)', loc: 'Sambhajinagar', cat: 'वारसा', color: '#713f12', active: true },
+      { title: 'कास पठार (Kaas Flowers)', loc: 'Satara', cat: 'सह्याद्री', color: '#14532d', active: true }
+    ];
+
+    function drawMockHeader(activeTab = 'all', searchQuery = '', tone = 'Original') {
+      // Header brand
+      ctx.save();
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 24px Yatra One, sans-serif';
+      ctx.fillText('महाराष्ट्र दर्शन', 60, 55);
+
+      // Filter tabs bar
+      const tabs = [
+        { id: 'all', label: 'सर्व (All)' },
+        { id: 'forts', label: 'किल्ले (Forts)' },
+        { id: 'heritage', label: 'लेणी व वारसा' },
+        { id: 'sahyadri', label: 'सह्याद्री' },
+        { id: 'culture', label: 'उत्सव' },
+        { id: 'konkan', label: 'कोकण' }
+      ];
+
+      let tabX = 320;
+      tabs.forEach(t => {
+        const isAct = t.id === activeTab;
+        ctx.fillStyle = isAct ? '#ea580c' : 'rgba(23, 27, 40, 0.7)';
+        ctx.strokeStyle = isAct ? '#f59e0b' : 'rgba(255, 255, 255, 0.1)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.roundRect(tabX, 32, 115, 34, 17);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = isAct ? '#ffffff' : '#94a3b8';
+        ctx.font = (isAct ? 'bold ' : '500 ') + '12px Plus Jakarta Sans, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(t.label, tabX + 57, 53);
+        tabX += 124;
+      });
+
+      // Search Box mockup
+      ctx.fillStyle = 'rgba(23, 27, 40, 0.8)';
+      ctx.strokeStyle = searchQuery ? '#ea580c' : 'rgba(255, 255, 255, 0.12)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.roundRect(W - 200, 32, 140, 34, 17);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = searchQuery ? '#ffffff' : '#64748b';
+      ctx.font = '12px Plus Jakarta Sans, sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillText(searchQuery || '🔍 Search...', W - 188, 54);
+
+      ctx.restore();
+    }
+
+    function drawGridCards(cards, hoveredIdx = -1, toneFilter = 'none') {
+      const startX = 60;
+      const startY = 100;
+      const cardW = 360;
+      const cardH = 240;
+      const gapX = 35;
+      const gapY = 30;
+
+      cards.forEach((c, idx) => {
+        const col = idx % 3;
+        const row = Math.floor(idx / 3);
+        let x = startX + col * (cardW + gapX);
+        let y = startY + row * (cardH + gapY);
+
+        const isHovered = idx === hoveredIdx;
+        if (isHovered) {
+          y -= 8; // Card lift effect
+        }
+
+        ctx.save();
+
+        // Card Container
+        ctx.fillStyle = 'rgba(23, 27, 40, 0.85)';
+        ctx.strokeStyle = isHovered ? '#f59e0b' : 'rgba(245, 158, 11, 0.15)';
+        ctx.lineWidth = isHovered ? 2 : 1;
+        ctx.shadowColor = isHovered ? 'rgba(234, 88, 12, 0.45)' : 'rgba(0, 0, 0, 0.5)';
+        ctx.shadowBlur = isHovered ? 25 : 10;
+
+        ctx.beginPath();
+        ctx.roundRect(x, y, cardW, cardH, 16);
+        ctx.fill();
+        ctx.stroke();
+
+        // Simulated Image area with Tone
+        let imgColor = c.color;
+        if (toneFilter === 'warm') imgColor = '#b45309';
+        if (toneFilter === 'sepia') imgColor = '#78350f';
+        if (toneFilter === 'grayscale') imgColor = '#334155';
+
+        ctx.fillStyle = imgColor;
+        ctx.beginPath();
+        ctx.roundRect(x + 2, y + 2, cardW - 4, cardH - 4, 14);
+        ctx.fill();
+
+        // Category Tag
+        ctx.fillStyle = 'rgba(10, 11, 16, 0.8)';
+        ctx.strokeStyle = 'rgba(245, 158, 11, 0.4)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.roundRect(x + 14, y + 14, 75, 24, 12);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = '#fbbf24';
+        ctx.font = 'bold 11px Plus Jakarta Sans, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(c.cat, x + 51, y + 30);
+
+        // Location Tag
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.7)';
+        ctx.beginPath();
+        ctx.roundRect(x + cardW - 95, y + 14, 82, 24, 12);
+        ctx.fill();
+
+        ctx.fillStyle = '#f1f5f9';
+        ctx.font = '500 11px Plus Jakarta Sans, sans-serif';
+        ctx.fillText('📍 ' + c.loc, x + cardW - 54, y + 30);
+
+        // Bottom Overlay Gradient
+        const grad = ctx.createLinearGradient(0, y + cardH - 85, 0, y + cardH);
+        grad.addColorStop(0, 'transparent');
+        grad.addColorStop(1, 'rgba(10, 11, 16, 0.95)');
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.roundRect(x, y + cardH - 85, cardW, 85, 16);
+        ctx.fill();
+
+        // Title
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 16px Plus Jakarta Sans, sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText(c.title, x + 16, y + cardH - 40);
+
+        // Expand action link on hover
+        if (isHovered) {
+          ctx.fillStyle = '#fbbf24';
+          ctx.font = '600 12px Plus Jakarta Sans, sans-serif';
+          ctx.fillText('अधिक माहिती व मोठे चित्र ➔', x + 16, y + cardH - 18);
+        } else {
+          ctx.fillStyle = '#94a3b8';
+          ctx.font = '12px Plus Jakarta Sans, sans-serif';
+          ctx.fillText('Click to expand photo & history...', x + 16, y + cardH - 18);
+        }
+
+        ctx.restore();
+      });
+    }
+
+    // SCENE 1: Grid & Card Hover (5 - 12s)
+    function renderGridHover(t) {
+      drawBackground();
+      drawMockHeader('all');
+
+      // Cursor movement from top to Card #0 (Raigad Fort)
+      const localT = (t - 5) / 7;
+      const curX = lerp(450, 240, Math.min(localT * 1.5, 1));
+      const curY = lerp(80, 220, Math.min(localT * 1.5, 1));
+
+      const isHovering = localT > 0.35;
+      drawGridCards(mockCards, isHovering ? 0 : -1);
+
+      drawCursor(curX, curY);
+
+      if (isHovering) {
+        drawCallout(380, 190, 'Hover Effect & Lift', 'Elevates by -8px with glowing border and details slide-up', 'right');
+      }
+
+      drawSubtitles('Responsive CSS Grid: Cards lift on hover with smooth cubic-bezier transitions and location badges.', 'CSS HOVER');
+    }
+
+    // SCENE 2: Category Filter Tabs (12 - 20s)
+    function renderCategoryFilters(t) {
+      drawBackground();
+      const localT = (t - 12) / 8;
+
+      let activeTab = 'all';
+      let shownCards = mockCards;
+      let curX = 370;
+      let curY = 48;
+      let clicking = false;
+
+      if (localT < 0.35) {
+        // Clicking "किल्ले (Forts)"
+        activeTab = 'forts';
+        curX = 490;
+        curY = 48;
+        clicking = localT > 0.15 && localT < 0.25;
+        shownCards = mockCards.filter(c => c.cat === 'किल्ले');
+        drawCallout(550, 48, 'Filter: किल्ले (Forts)', 'Instantly displays royal Maratha hill & sea fortresses', 'right');
+      } else if (localT < 0.7) {
+        // Clicking "लेणी व वारसा"
+        activeTab = 'heritage';
+        curX = 610;
+        curY = 48;
+        clicking = localT > 0.45 && localT < 0.55;
+        shownCards = mockCards.filter(c => c.cat === 'वारसा');
+        drawCallout(670, 48, 'Filter: लेणी व वारसा', 'Shows Kailasa temple & Ajanta UNESCO cave sanctuaries', 'right');
+      } else {
+        // Returning to All
+        activeTab = 'all';
+        curX = 370;
+        curY = 48;
+        shownCards = mockCards;
+      }
+
+      drawMockHeader(activeTab);
+      drawGridCards(shownCards, -1);
+      drawCursor(curX, curY, clicking);
+
+      drawSubtitles('Category Filter Tabs: Live count badges and animated item transitions for each district region.', 'FILTERING');
+    }
+
+    // SCENE 3 & 4: Lightbox Modal & Navigation (20 - 35s)
+    function renderLightbox(t) {
+      drawBackground();
+      drawMockHeader('all');
+      drawGridCards(mockCards, -1);
+
+      const localT = (t - 20) / 15;
+
+      // Dark backdrop blur
+      ctx.save();
+      ctx.fillStyle = 'rgba(6, 7, 12, 0.93)';
+      ctx.fillRect(0, 0, W, H);
+
+      // Lightbox Dialog box
+      const boxW = 1040;
+      const boxH = 580;
+      const boxX = (W - boxW) / 2;
+      const boxY = 45;
+
+      ctx.fillStyle = '#111420';
+      ctx.strokeStyle = 'rgba(245, 158, 11, 0.35)';
+      ctx.lineWidth = 1.5;
+      ctx.shadowColor = 'rgba(0, 0, 0, 0.9)';
+      ctx.shadowBlur = 40;
+      ctx.beginPath();
+      ctx.roundRect(boxX, boxY, boxW, boxH, 18);
+      ctx.fill();
+      ctx.stroke();
+
+      // Top Bar: Category Pill, Counter, Close
+      let currentIdx = 0;
+      if (localT > 0.5) currentIdx = 3; // Switched to Kailasa Temple
+      if (localT > 0.8) currentIdx = 1; // Switched to Sinhagad Fort
+
+      const currentItem = mockCards[currentIdx];
+
+      ctx.fillStyle = 'rgba(10, 11, 16, 0.85)';
+      ctx.beginPath();
+      ctx.roundRect(boxX, boxY, boxW, 52, [18, 18, 0, 0]);
+      ctx.fill();
+
+      // Category Pill
+      ctx.fillStyle = '#ea580c';
+      ctx.beginPath();
+      ctx.roundRect(boxX + 24, boxY + 12, 110, 26, 13);
+      ctx.fill();
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 11px Plus Jakarta Sans, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(currentItem.cat + ' (CATEGORY)', boxX + 79, boxY + 29);
+
+      // Counter
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '500 13px Plus Jakarta Sans, sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillText(`${currentIdx + 1} / 18`, boxX + 150, boxY + 30);
+
+      // Close button
+      ctx.fillStyle = '#f87171';
+      ctx.font = 'bold 22px sans-serif';
+      ctx.textAlign = 'right';
+      ctx.fillText('×', boxX + boxW - 25, boxY + 34);
+
+      // Image Stage
+      ctx.fillStyle = currentItem.color;
+      ctx.beginPath();
+      ctx.roundRect(boxX + 60, boxY + 70, boxW - 120, 360, 10);
+      ctx.fill();
+
+      // Navigation Prev / Next Buttons
+      // Prev
+      ctx.fillStyle = 'rgba(16, 19, 28, 0.85)';
+      ctx.strokeStyle = 'rgba(245, 158, 11, 0.3)';
+      ctx.beginPath();
+      ctx.arc(boxX + 90, boxY + 250, 24, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 20px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('❮', boxX + 90, boxY + 257);
+
+      // Next
+      const isNextActive = localT > 0.4 && localT < 0.6;
+      ctx.fillStyle = isNextActive ? '#ea580c' : 'rgba(16, 19, 28, 0.85)';
+      ctx.strokeStyle = isNextActive ? '#f59e0b' : 'rgba(245, 158, 11, 0.3)';
+      ctx.beginPath();
+      ctx.arc(boxX + boxW - 90, boxY + 250, 24, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = '#ffffff';
+      ctx.fillText('❯', boxX + boxW - 90, boxY + 257);
+
+      // Footer: Title, Location, Desc
+      ctx.fillStyle = 'rgba(10, 11, 16, 0.9)';
+      ctx.beginPath();
+      ctx.roundRect(boxX, boxY + 440, boxW, 85, 0);
+      ctx.fill();
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 20px Plus Jakarta Sans, sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillText(currentItem.title, boxX + 30, boxY + 472);
+
+      ctx.fillStyle = '#fbbf24';
+      ctx.font = '600 12px Plus Jakarta Sans, sans-serif';
+      ctx.fillText('📍 ' + currentItem.loc + ' District', boxX + 30, boxY + 494);
+
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '13px Plus Jakarta Sans, sans-serif';
+      ctx.fillText('Includes high-resolution preloading, keyboard shortcuts (← → Esc F), and swipe support.', boxX + 30, boxY + 514);
+
+      // Bottom Thumbnails Strip
+      ctx.fillStyle = '#06070a';
+      ctx.beginPath();
+      ctx.roundRect(boxX, boxY + 525, boxW, 55, [0, 0, 18, 18]);
+      ctx.fill();
+
+      mockCards.forEach((c, idx) => {
+        const isSel = idx === currentIdx;
+        const thX = boxX + 280 + idx * 80;
+        ctx.fillStyle = c.color;
+        ctx.strokeStyle = isSel ? '#f59e0b' : 'transparent';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.roundRect(thX, boxY + 532, 65, 40, 6);
+        ctx.fill();
+        ctx.stroke();
+      });
+
+      // Cursor movement in lightbox
+      let curX = boxX + boxW - 90;
+      let curY = boxY + 250;
+      let clicking = false;
+
+      if (localT < 0.4) {
+        curX = boxX + boxW - 90;
+        curY = boxY + 250;
+        drawCallout(curX, curY, 'Next / Previous Arrows', 'Cycle with loop-around or press Left/Right arrow keys', 'left');
+      } else if (localT < 0.7) {
+        curX = boxX + 440;
+        curY = boxY + 550;
+        clicking = true;
+        drawCallout(curX, curY, 'Thumbnail Scrub Strip', 'Jump directly to any photo with smooth auto-scroll', 'right');
+      } else {
+        curX = boxX + boxW - 25;
+        curY = boxY + 30;
+        drawCallout(curX, curY, 'Keyboard & Close', 'Press Escape or click outside backdrop to close', 'left');
+      }
+
+      drawCursor(curX, curY, clicking);
+
+      drawSubtitles(
+        localT < 0.5 
+          ? 'Lightbox Navigation: Next/Prev buttons, touch swipe, and loop-around support.'
+          : 'Interactive Thumbnail Strip: Click any photo to preview instantly.',
+        'LIGHTBOX'
+      );
+      ctx.restore();
+    }
+
+    // SCENE 5: Tone Filters & Search (35 - 45s)
+    function renderFiltersAndSearch(t) {
+      drawBackground();
+      const localT = (t - 35) / 10;
+
+      let tone = 'none';
+      let searchQuery = '';
+      let curX = W - 130;
+      let curY = 48;
+
+      if (localT < 0.5) {
+        tone = 'warm';
+        curX = W - 320;
+        curY = 48;
+        drawCallout(curX, curY, 'Tone Preset: Golden Sahyadri', 'Applies dynamic CSS filter to entire gallery on the fly', 'left');
+        drawMockHeader('all', '', 'Golden Glow');
+        drawGridCards(mockCards, -1, 'warm');
+      } else {
+        searchQuery = 'Raigad';
+        curX = W - 130;
+        curY = 48;
+        drawCallout(curX, curY, 'Live Search', 'Instant matching across English & Devanagari titles', 'left');
+        drawMockHeader('all', 'Raigad', 'Original');
+        const filtered = mockCards.filter(c => c.title.includes('Raigad'));
+        drawGridCards(filtered, 0);
+      }
+
+      drawCursor(curX, curY);
+
+      drawSubtitles(
+        localT < 0.5
+          ? 'CSS Tone Presets: Switch between Golden Glow, Monsoon Majesty, and Vintage Sepia.'
+          : 'Instant Search: Fast real-time filtering with 1-click clear button.',
+        'BONUS FEATURES'
+      );
+    }
+
+    // ------------------------------------------------------------------------
+    // Main Animation Loop
+    // ------------------------------------------------------------------------
+    function render() {
+      const now = performance.now();
+      const dt = (now - lastTimestamp) / 1000;
+      lastTimestamp = now;
+
+      if (isPlaying) {
+        currentTime += dt * playbackRate;
+        if (currentTime >= DURATION) {
+          currentTime = DURATION;
+          isPlaying = false;
+          playIcon.style.display = 'block';
+          pauseIcon.style.display = 'none';
+        }
+      }
+
+      // Route to active scene
+      if (currentTime < 5) {
+        renderIntro(currentTime);
+      } else if (currentTime < 12) {
+        renderGridHover(currentTime);
+      } else if (currentTime < 20) {
+        renderCategoryFilters(currentTime);
+      } else if (currentTime < 35) {
+        renderLightbox(currentTime);
+      } else {
+        renderFiltersAndSearch(currentTime);
+      }
+
+      // Update UI Controls
+      timeDisplay.textContent = `${formatTime(currentTime)} / ${formatTime(DURATION)}`;
+      const pct = (currentTime / DURATION) * 100;
+      timelineFill.style.width = pct + '%';
+
+      // Update chapter tag & active chip
+      let curChapter = chapters[0];
+      chapters.forEach(ch => {
+        if (currentTime >= ch.start) curChapter = ch;
+      });
+      chapterTag.textContent = curChapter.title.split(':')[0];
+
+      chapterChips.forEach(chip => {
+        const chipTime = parseFloat(chip.dataset.time);
+        const nextChip = [...chapterChips].find(c => parseFloat(c.dataset.time) > chipTime);
+        const endTime = nextChip ? parseFloat(nextChip.dataset.time) : DURATION;
+        chip.classList.toggle('active', currentTime >= chipTime && currentTime < endTime);
+      });
+
+      requestAnimationFrame(render);
+    }
+
+    // ------------------------------------------------------------------------
+    // Controls Event Handlers
+    // ------------------------------------------------------------------------
+    function togglePlay() {
+      isPlaying = !isPlaying;
+      if (isPlaying && currentTime >= DURATION) {
+        currentTime = 0;
+      }
+      playIcon.style.display = isPlaying ? 'none' : 'block';
+      pauseIcon.style.display = isPlaying ? 'block' : 'none';
+      lastTimestamp = performance.now();
+    }
+
+    playPauseBtn.addEventListener('click', togglePlay);
+
+    replayBtn.addEventListener('click', () => {
+      currentTime = 0;
+      isPlaying = true;
+      playIcon.style.display = 'none';
+      pauseIcon.style.display = 'block';
+      lastTimestamp = performance.now();
+    });
+
+    timelineBar.addEventListener('click', (e) => {
+      const rect = timelineBar.getBoundingClientRect();
+      const clickX = e.clientX - rect.left;
+      const frac = Math.max(0, Math.min(1, clickX / rect.width));
+      currentTime = frac * DURATION;
+      lastTimestamp = performance.now();
+    });
+
+    chapterChips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        currentTime = parseFloat(chip.dataset.time);
+        isPlaying = true;
+        playIcon.style.display = 'none';
+        pauseIcon.style.display = 'block';
+        lastTimestamp = performance.now();
+      });
+    });
+
+    const speeds = [1.0, 1.5, 2.0];
+    let speedIdx = 0;
+    speedBtn.addEventListener('click', () => {
+      speedIdx = (speedIdx + 1) % speeds.length;
+      playbackRate = speeds[speedIdx];
+      speedBtn.textContent = playbackRate.toFixed(1) + 'x';
+    });
+
+    fullscreenBtn.addEventListener('click', () => {
+      const container = document.getElementById('playerContainer');
+      if (!document.fullscreenElement) {
+        container.requestFullscreen().catch(() => {});
+      } else {
+        document.exitFullscreen().catch(() => {});
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.code === 'Space') {
+        e.preventDefault();
+        togglePlay();
+      } else if (e.code === 'ArrowRight') {
+        currentTime = Math.min(DURATION, currentTime + 5);
+      } else if (e.code === 'ArrowLeft') {
+        currentTime = Math.max(0, currentTime - 5);
+      }
+    });
+
+    // ------------------------------------------------------------------------
+    // Export Video (.webm) via MediaRecorder
+    // ------------------------------------------------------------------------
+    exportVideoBtn.addEventListener('click', async () => {
+      if (!window.MediaRecorder) {
+        alert('MediaRecorder is not supported in this browser.');
+        return;
+      }
+
+      exportBtnText.textContent = 'Recording Video (Please wait)...';
+      exportVideoBtn.disabled = true;
+
+      // Rewind to start
+      currentTime = 0;
+      isPlaying = true;
+      lastTimestamp = performance.now();
+
+      const stream = canvas.captureStream(30);
+      const mimeTypes = ['video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm'];
+      let selectedMime = 'video/webm';
+      for (const m of mimeTypes) {
+        if (MediaRecorder.isTypeSupported(m)) {
+          selectedMime = m;
+          break;
+        }
+      }
+
+      const recorder = new MediaRecorder(stream, { mimeType: selectedMime, videoBitsPerSecond: 3500000 });
+      const chunks = [];
+
+      recorder.ondataavailable = (e) => {
+        if (e.data.size > 0) chunks.push(e.data);
+      };
+
+      recorder.onstop = () => {
+        const blob = new Blob(chunks, { type: selectedMime });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'maharashtra-darshan-walkthrough.webm';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+
+        exportBtnText.textContent = 'Saved! Export Again';
+        exportVideoBtn.disabled = false;
+      };
+
+      recorder.start();
+
+      // Check periodically for completion
+      const checkInterval = setInterval(() => {
+        if (currentTime >= DURATION) {
+          clearInterval(checkInterval);
+          recorder.stop();
+        }
+      }, 500);
+    });
+
+    // Start video playback
+    playIcon.style.display = 'none';
+    pauseIcon.style.display = 'block';
+    requestAnimationFrame(render);
+  </script>
+</body>
+</html>

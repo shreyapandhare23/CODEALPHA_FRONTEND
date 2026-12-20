@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OmniGallery — Multi-Layout Interactive Gallery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Top Announcement / Mode Switcher -->
+  <header class="main-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <span class="version-tag">OmniGallery 3.0</span>
+        <h1 class="main-title">Multi-Style Visual Gallery</h1>
+        <p class="main-subtitle">
+          Experience photography and digital art across 5 distinct gallery layouts: Bento Grid, Dynamic Masonry, 3D Coverflow, Filmstrip Reel, and Classic Grid.
+        </p>
+      </div>
+
+      <!-- Quick Links to Specialized Showcase Themes -->
+      <div class="quick-themes">
+        <a href="anime.html" class="theme-link-pill anime-pill" title="Switch to Anime / Cyberpunk Lightbox">
+          <span class="icon">🌸</span> Anime Lightbox Studio
+        </a>
+        <a href="tour.html" class="theme-link-pill tour-pill" title="Watch animated walkthrough video">
+          <span class="icon">▶</span> Video Tour & Export
+        </a>
+      </div>
+
+      <!-- Layout Type Selector (Core Feature) -->
+      <div class="layout-selector-wrapper">
+        <span class="selector-label">GALLERY LAYOUT TYPE:</span>
+        <div class="layout-btn-group" role="tablist" aria-label="Gallery Layout Types">
+          <button class="layout-btn active" data-layout="bento" role="tab" aria-selected="true" title="Bento Grid with featured spotlights">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+              <rect x="14" y="3" width="7" height="11" rx="1.5"></rect>
+              <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+              <rect x="14" y="18" width="7" height="3" rx="1.5"></rect>
+            </svg>
+            <span>Bento Grid</span>
+          </button>
+
+          <button class="layout-btn" data-layout="masonry" role="tab" aria-selected="false" title="Pinterest-style fluid masonry columns">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="7" height="11" rx="1.5"></rect>
+              <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+              <rect x="3" y="18" width="7" height="3" rx="1.5"></rect>
+              <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+            </svg>
+            <span>Masonry Wall</span>
+          </button>
+
+          <button class="layout-btn" data-layout="coverflow" role="tab" aria-selected="false" title="Apple-style 3D perspective carousel">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="7" y="4" width="10" height="16" rx="2"></rect>
+              <path d="M3 6l2 1v10l-2 1V6z"></path>
+              <path d="M21 6l-2 1v10l2 1V6z"></path>
+            </svg>
+            <span>3D Coverflow</span>
+          </button>
+
+          <button class="layout-btn" data-layout="filmstrip" role="tab" aria-selected="false" title="Horizontal scroll-snap filmstrip reel">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="2" y="5" width="20" height="14" rx="2"></rect>
+              <line x1="2" y1="9" x2="22" y2="9"></line>
+              <line x1="2" y1="15" x2="22" y2="15"></line>
+              <line x1="7" y1="5" x2="7" y2="9"></line>
+              <line x1="12" y1="5" x2="12" y2="9"></line>
+              <line x1="17" y1="5" x2="17" y2="9"></line>
+            </svg>
+            <span>Filmstrip Reel</span>
+          </button>
+
+          <button class="layout-btn" data-layout="grid" role="tab" aria-selected="false" title="Classic uniform responsive card grid">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+              <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+              <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+              <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+            </svg>
+            <span>Classic Grid</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Category Filter Tabs -->
+      <nav class="category-filter-bar" aria-label="Image category filters">
+        <button class="cat-btn active" data-category="all">
+          <span class="dot"></span>All Works <span class="count" id="count-all">0</span>
+        </button>
+        <button class="cat-btn" data-category="cyberpunk">
+          Cyberpunk & Sci-Fi <span class="count" id="count-cyberpunk">0</span>
+        </button>
+        <button class="cat-btn" data-category="nature">
+          Nature & Cosmos <span class="count" id="count-nature">0</span>
+        </button>
+        <button class="cat-btn" data-category="architecture">
+          Modern Architecture <span class="count" id="count-architecture">0</span>
+        </button>
+        <button class="cat-btn" data-category="art">
+          Anime & Concept Art <span class="count" id="count-art">0</span>
+        </button>
+        <button class="cat-btn" data-category="urban">
+          Urban Photography <span class="count" id="count-urban">0</span>
+        </button>
+      </nav>
+
+      <!-- Secondary Controls: Search & CSS Filter Effects -->
+      <div class="secondary-controls">
+        <div class="search-box">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="text" id="searchInput" placeholder="Search by title, location, or keyword..." autocomplete="off" />
+          <button class="clear-search-btn" id="clearSearchBtn" aria-label="Clear search">&times;</button>
+        </div>
+
+        <div class="effect-picker">
+          <label for="effectSelect">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="2" x2="12" y2="22"></line>
+            </svg>
+            Color Tone:
+          </label>
+          <select id="effectSelect">
+            <option value="none">Original Colors</option>
+            <option value="vibrant">Neon Vibrant Glow</option>
+            <option value="dramatic">High Contrast Cinematic</option>
+            <option value="warm">Warm Sunset Amber</option>
+            <option value="cool">Cool Cyber Matrix</option>
+            <option value="monochrome">Moody Black & White</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Gallery Main Area -->
+  <main class="gallery-viewport">
+    <div class="layout-status-bar">
+      <div class="status-left" id="galleryStatus">Showing 18 works</div>
+      <div class="status-right" id="layoutHint">Layout: Bento Grid Mode</div>
+    </div>
+
+    <!-- The Dynamic Gallery Container (Layout class injected dynamically) -->
+    <div class="gallery-container layout-bento" id="galleryContainer">
+      <!-- Injected via JavaScript -->
+    </div>
+
+    <!-- 3D Coverflow Controls (Rendered when Coverflow mode is active) -->
+    <div class="coverflow-controls" id="coverflowControls" style="display: none;">
+      <button class="cf-nav-btn prev" id="cfPrevBtn" title="Previous Slide (Left Arrow)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+      </button>
+      <div class="cf-indicator" id="cfIndicator">1 / 18</div>
+      <button class="cf-nav-btn next" id="cfNextBtn" title="Next Slide (Right Arrow)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+      </button>
+    </div>
+  </main>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Full-screen image lightbox" tabindex="-1">
+    <div class="lightbox-backdrop" id="lightboxBackdrop"></div>
+
+    <div class="lightbox-dialog">
+      <!-- Lightbox Header -->
+      <div class="lightbox-header">
+        <div class="lightbox-meta">
+          <span class="lightbox-badge" id="lightboxCategory">Cyberpunk</span>
+          <span class="lightbox-location" id="lightboxLocation">Tokyo, Japan</span>
+          <span class="lightbox-counter" id="lightboxCounter">1 / 18</span>
+        </div>
+        <div class="lightbox-actions">
+          <button class="icon-btn" id="lightboxFullscreen" title="Toggle Fullscreen (F)" aria-label="Toggle Fullscreen">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path>
+            </svg>
+          </button>
+          <button class="icon-btn close-btn" id="lightboxClose" title="Close Lightbox (Esc)" aria-label="Close Lightbox">
+            &times;
+          </button>
+        </div>
+      </div>
+
+      <!-- Lightbox Stage -->
+      <div class="lightbox-stage">
+        <button class="nav-btn prev-btn" id="lightboxPrev" title="Previous Image (Left Arrow)" aria-label="Previous Image">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </button>
+
+        <div class="lightbox-image-wrap">
+          <div class="spinner" id="lightboxSpinner"></div>
+          <img class="lightbox-image" id="lightboxImg" src="" alt="" />
+        </div>
+
+        <button class="nav-btn next-btn" id="lightboxNext" title="Next Image (Right Arrow)" aria-label="Next Image">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Lightbox Footer -->
+      <div class="lightbox-footer">
+        <div class="caption-block">
+          <h2 class="lightbox-title" id="lightboxTitle">Neon Alleys</h2>
+          <p class="lightbox-desc" id="lightboxDesc">Cyberpunk street reflections</p>
+        </div>
+        <div class="lightbox-hints">
+          <span><kbd>&larr;</kbd> <kbd>&rarr;</kbd> Navigate</span>
+          <span><kbd>Esc</kbd> Close</span>
+          <span><kbd>F</kbd> Fullscreen</span>
+        </div>
+      </div>
+
+      <!-- Thumbnails Strip -->
+      <div class="lightbox-thumbs-container">
+        <div class="lightbox-thumbs" id="lightboxThumbs"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
